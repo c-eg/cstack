@@ -4,7 +4,7 @@ Keep each skill directly in `skills/<name>/` with a `SKILL.md` and `agents/opena
 
 ## Adding or changing a skill
 
-Link its name to `SKILL.md` under the right invocation heading in [the main index](./README.md). Give each entry one line.
+Add a row linking its name to `SKILL.md` in [the main index](./README.md) with its invocation mode and a one-line description.
 
 Keep the steps in `SKILL.md` short. Tell every subagent to start with a fresh context window. Avoid em dashes throughout the repo.
 
