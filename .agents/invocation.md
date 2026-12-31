@@ -1,6 +1,6 @@
 # Who can start a skill?
 
-Use the folder name as the `name` in `SKILL.md` frontmatter. Give the skill a `description` and set `interface.display_name` and `interface.short_description` in `agents/openai.yaml`.
+Use `<name>` from `skills/<name>/` as the `name` in `SKILL.md` frontmatter. Give the skill a `description` and set `interface.display_name` and `interface.short_description` in `agents/openai.yaml`.
 
 ## User-invoked
 

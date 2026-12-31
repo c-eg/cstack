@@ -1,14 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { join } from "node:path";
 import { parse } from "yaml";
 
-const skills = readdirSync("skills", { recursive: true }).filter(
-  (path) => basename(path) === "SKILL.md",
+const skills = readdirSync("skills", { withFileTypes: true }).filter(
+  (entry) => entry.isDirectory(),
 );
-if (!skills.length) throw new Error("No SKILL.md files found");
+if (!skills.length) throw new Error("No skill directories found");
 
-for (const path of skills) {
-  const file = join("skills", path);
+for (const { name } of skills) {
+  const file = join("skills", name, "SKILL.md");
   try {
     const lines = readFileSync(file, "utf8").split(/\r?\n/);
     const end = lines.indexOf("---", 1);
@@ -17,7 +17,6 @@ for (const path of skills) {
     }
 
     const meta = parse(lines.slice(1, end).join("\n"));
-    const name = basename(dirname(file));
     if (meta?.name !== name) throw new Error(`Expected name to match folder "${name}"`);
     if (typeof meta.description !== "string" || !meta.description.trim()) {
       throw new Error("Expected a non-empty description");

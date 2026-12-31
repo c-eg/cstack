@@ -47,4 +47,4 @@ The agent tells you who dropped out and continues with the remaining reviewers. 
 
 ## Where it fits
 
-Use this [engineering skill](https://github.com/c-eg/cstack/blob/main/skills/engineering/README.md) once you have a diff. It borrows the Standards and Spec criteria from `code-review` and ends with the review report. Opening or merging a pull request is a separate step.
+Use this [engineering skill](https://github.com/c-eg/cstack/blob/main/README.md#model-invoked) once you have a diff. It borrows the Standards and Spec criteria from `code-review` and ends with the review report. Opening or merging a pull request is a separate step.

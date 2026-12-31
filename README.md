@@ -12,4 +12,4 @@ Run these skills by name.
 
 Run these skills by name or describe what you need.
 
-- **[cross-review](./skills/engineering/cross-review/SKILL.md)** asks other models to review a change and works through the findings with them. [Guide](https://github.com/c-eg/cstack/blob/main/docs/engineering/cross-review.md)
+- **[cross-review](./skills/cross-review/SKILL.md)** asks other models to review a change and works through the findings with them. [Guide](https://github.com/c-eg/cstack/blob/main/docs/cross-review.md)
