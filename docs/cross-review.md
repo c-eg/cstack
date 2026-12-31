@@ -29,7 +29,7 @@ An approval applies only to the version the reviewer saw. If the fifth round pro
 - If Claude wrote the change, Astra and Neon review.
 - If Codex wrote the change, Opus and Neon review.
 
-Name one reviewer to get just that model.
+Naming reviewers overrides the default pair. For example, if Sonnet wrote the change, you can ask for Opus alone. If Opus wrote it, the agent tells you it skipped Opus and leaves the choice of a replacement to you.
 
 **Can I get advice without changing the code?**
 
