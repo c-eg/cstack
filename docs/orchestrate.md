@@ -16,7 +16,7 @@ Type `/orchestrate` in Claude Code (`/cstack:orchestrate` with the plugin) or `$
 
 ## Prerequisites
 
-Use T3 Code with access to the tickets, a Git remote you can push to and permission to open PRs. Each worker needs `implement`. The coordinating thread needs `pr` and `cross-review`.
+Use T3 Code with access to the tickets, a Git remote you can push to and permission to open PRs. Each worker needs `implement` and its `tdd` and `code-review` skills. The coordinating thread needs `pr` and `cross-review`.
 
 ## Reading the stack
 
@@ -42,7 +42,7 @@ Yes. Each thread gets an explicit invocation and instructions to read the instal
 
 **What if my reviewer runs out of quota?**
 
-You can name a fallback up front. “Ask Opus to review. If it runs out of quota, use Neon.” Otherwise you'll see who dropped out and whether anyone reviewed the final version.
+The agent reports who dropped out and whether anyone reviewed the final version. To authorise a fallback, add “If Opus runs out of quota, use Neon” to your request.
 
 **Can I ask for the whole stack to merge later?**
 

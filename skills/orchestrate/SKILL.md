@@ -12,7 +12,7 @@ Fetch the default branch, parent or spec and every open ticket. Treat agreed fix
 
 Map blockers. Inspect shared files and interfaces, assign ownership and sequence conflicting edits. List tickets deferred for human decisions, cycles or missing resources. Show the merge order and explain how many can run at once. Proceed without confirmation.
 
-Record each ticket's thread ID and link, worktree, branch, base and head SHAs, checks and PR here. On restart, reconcile tickets with `t3_thread_list`, `t3_thread_read`, Git and PRs. Resume existing work.
+Record each ticket's thread ID and link, worktree, branch, base and head SHAs, checks and PR in this thread. On restart, reconcile tickets with `t3_thread_list`, `t3_thread_read`, Git and PRs. Resume existing work.
 
 ## Run ready tickets
 
@@ -33,13 +33,13 @@ If stalled or failed, read the thread's activity, supply missing context and res
 
 ## Check and publish
 
-1. Merge all completed heads in order in a temporary detached worktree from the fetched default. Run the full project checks there. Route conflicts and failures to owning threads. Rebuild and retest after fixes.
-2. Call the Skill tool with "cross-review" on each ticket's diff and the combined result. Supply the brief, worktree paths and exact SHAs. Fix on owning branches, restack and repeat affected checks and reviews.
-3. Call the Skill tool with "pr" for each body. Include ticket and merge order. Open or update PRs in order against each ticket's base branch. Verify each diff contains only its ticket.
+1. Once all runnable tickets pass, create a temporary detached worktree from the fetched default. Merge the heads there in order and run the full project checks. Send conflicts and failures to the owning threads. Rebuild and retest until green or blocked.
+2. Call the Skill tool with "cross-review" on each ticket's diff and the combined result. Supply the brief, worktree paths and exact SHAs. Apply fixes on owning branches, restack, rebuild the combined result and repeat affected checks and reviews.
+3. Call the Skill tool with "pr" for each body. Include ticket and merge order. Open or update PRs in order. Give `pull_request_create` the ticket's `head` and explicit `base` (default branch name or direct blocker's branch). Link each PR to its ticket thread and verify its diff contains only that ticket.
 4. Return a short table of ticket, thread link, PR, checks and merge order. Include blocked tickets, review gaps and combined results. Follow it with only the decisions the user must make.
 
 ## Restacking
 
-When a parent changes, replay each descendant's own commits in order with `git rebase --onto <new-base> <saved-old-base>` in its idle worktree. Verify the diff, update SHAs and rerun checks. Pin `--force-with-lease` to the inspected remote head.
+When a parent changes, replay each descendant's own commits in order with `git rebase --onto <new-base> <saved-old-base>` in its clean, idle worktree. Verify the diff, update SHAs and rerun checks. For published branches, pin `--force-with-lease` to the last verified remote head.
 
 Only on a later explicit merge request, squash approved, green PRs in order. After each squash, fetch the new default, retarget direct dependants to it and restack from their saved bases. Recheck before continuing. After merging, settle finished threads with `t3_thread_organize` and remove only your temporary integration worktree.
