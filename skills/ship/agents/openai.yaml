@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ship"
+  short_description: "Squash and merge this branch's PR once CI passes"
+policy:
+  allow_implicit_invocation: false
