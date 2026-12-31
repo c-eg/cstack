@@ -37,6 +37,8 @@ Only first runs get a best-effort notification. Before yielding with unanswered 
 
 ## Check and publish
 
+If the Skill tool is unavailable, read and follow the installed `SKILL.md` for `cross-review` and `pr` at their respective steps.
+
 1. Once all runnable tickets pass, merge their heads in order in a temporary detached worktree from the fetched default. Run full project checks there. Route failures and conflicts to owning threads. Rebuild and retest before publishing. Hold blocked tickets and their dependants.
 2. Call the Skill tool with "cross-review" in report-only mode for each ticket and the combined result. Supply the brief, absolute worktree path and pinned SHAs. Require reviewers to work there, confirm a clean checkout at the expected head and inspect `git -C <path> diff --binary <base-sha> <head-sha>`. Reject approvals for empty or mismatched diffs.
 3. Send verified findings to owning threads. Restack after fixes, rebuild and repeat affected checks and reviews with prior findings and objections, up to five rounds unless overridden. Report unresolved findings or unavailable reviewers.
@@ -49,6 +51,8 @@ When a parent changes, replay each descendant's own commits in order with `git r
 
 ## Only on a later explicit merge request
 
-1. In order, use `pull_request_read` to verify `baseBranch` is the default and the recorded head is approved and green. Pass that SHA as `expectedHeadSha` to `pull_request_merge` with `method: "squash"`. Confirm that head merged before continuing.
-2. Fetch the new default, restack direct children onto it and replay their descendants. Verify direct children now target the default. Retarget if needed through a permitted host tool (`pull_request_update` cannot change bases). Stop if unavailable or unverified. Recheck diffs and fresh CI before the next squash.
-3. Settle finished threads with `t3_thread_organize` and remove only your temporary integration worktree.
+1. Before each squash in order, use `pull_request_read` to verify `baseBranch` is the default and `headSha` matches the approved, recorded head. Stop for drafts, holds like `needs-testing`, requested changes, unresolved review threads or unverifiable status.
+2. Check the current head against workflows and branch rules. Require every expected check, including optional jobs, to pass or be skipped by design. Missing or incomplete results never count as passing. While awaiting CI or approval, call `watch_pull_request` once with `until: "merged"`, yield and recheck on notification.
+3. Pass the verified SHA as `expectedHeadSha` to `pull_request_merge` with `method: "squash"`. Confirm that head merged before continuing.
+4. Fetch the new default, restack direct children onto it and replay their descendants. Verify direct children now target the default. Retarget if needed through a permitted host tool (`pull_request_update` cannot change bases). Stop if unavailable or unverified. Recheck diffs and fresh CI before the next squash.
+5. Settle finished threads with `t3_thread_organize` and remove only your temporary integration worktree.
