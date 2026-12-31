@@ -8,11 +8,11 @@ Invoking `orchestrate` authorises one T3 Code thread, worktree, branch and PR pe
 
 ## Plan the stack
 
-Fetch the default branch, parent or spec and every open ticket. Treat agreed fixes as tickets. Suggest `/implement` for one small change.
+Fetch the default branch, the supplied parent or spec and all its open tickets. Launch only those tickets or the user's agreed fixes. Defer work blocked externally. Suggest `/implement` for one small change.
 
 Map blockers. Inspect shared files and interfaces, assign ownership and sequence conflicting edits. List tickets deferred for human decisions, cycles or missing resources. Show the merge order and explain how many can run at once. Proceed without confirmation.
 
-Record each ticket's thread ID and link, worktree, branch, base and head SHAs, checks and PR in this thread. On restart, reconcile tickets with `t3_thread_list`, `t3_thread_read`, Git and PRs. Resume existing work.
+Track each ticket's thread ID and link, worktree, base and head branches and SHAs, checks and PR here. On restart reconcile tickets with `t3_thread_list`, `t3_thread_read`, Git and PRs. Resume existing work.
 
 ## Run ready tickets
 
@@ -21,25 +21,34 @@ Inherit the caller's model. Resolve requested overrides via `orchestrator_capabi
 Start one top-level thread per ready ticket using `t3_thread_launch` with a stable per-ticket `clientRequestId` and `notifyOnCompletion: true`. Set `workspaceStrategy` to `type: "worktree"` with a unique `branch`.
 
 - Independent tickets use the fetched default (e.g. `origin/main`) as `baseRef` with `startFromOrigin: true`.
-- Dependants use their blocker's local branch with `startFromOrigin: false`. Restack multiple blockers into one chain first.
+- Dependants use their blocker's local branch with `startFromOrigin: false`. Restack multiple blockers in dependency order first. Record each actual predecessor as the PR base. If A and B block C, base B on A and C on B.
 
 Start `message` with `/implement` for Claude Code or `$implement` for Codex, then this brief.
 
-> Start with a fresh context window. Confirm `implement` loaded or read and follow its installed `SKILL.md`. Stop and report if missing. Implement [ticket link or fix, acceptance criteria] on [branch] from [base and SHA]. Respect [neighbouring owners and interfaces]. Flag blockers and interface changes immediately. Commit locally. Leave publication to me. Report head SHA, checks, review and risks.
+> Start with a fresh context window. Confirm `implement` loaded or read and follow its installed `SKILL.md`. Stop and report if missing. Implement [ticket link or fix, acceptance criteria] on [branch] from [base and SHA]. Respect [neighbouring owners and interfaces]. Commit locally. Leave publication to me. Use `t3_thread_send` to [coordinator thread ID] immediately for blockers, questions or interface changes. After all reviews and fixes, send the final head SHA, checks and risks the same way, including on follow-ups.
 
-On completion, verify the commit and checks. Launch dependants when all blockers pass, regardless of tracker status. Relay decisions and interface changes via `t3_thread_send`. Only the first run triggers a notification, so ask follow-ups to message you back. End the turn when waiting. Never poll.
+## Coordinate without polling
 
-If stalled or failed, read the thread's activity, supply missing context and resume in place. Report persistent blockers. Continue independent work.
+On each wake, check unfinished threads once with `t3_thread_list`. Inspect waiting, failed or inactive threads with `t3_thread_read`. Relay decisions and interface changes via `t3_thread_send`, unblock threads in place and continue independent work.
+
+Start dependants once all blockers have final reports, verified heads, passing checks and no pending reviews or background work, regardless of tracker status.
+
+Only first runs get a best-effort notification. Before yielding with unanswered follow-ups or a suspected stall, use one bounded `t3_thread_wait` with `untilDelegatedWorkSettled: true`. On timeout inspect activity and pending questions. Report outstanding threads and yield for messages without looping.
 
 ## Check and publish
 
-1. Once all runnable tickets pass, create a temporary detached worktree from the fetched default. Merge the heads there in order and run the full project checks. Send conflicts and failures to the owning threads. Rebuild and retest until green or blocked.
-2. Call the Skill tool with "cross-review" on each ticket's diff and the combined result. Supply the brief, worktree paths and exact SHAs. Apply fixes on owning branches, restack, rebuild the combined result and repeat affected checks and reviews.
-3. Call the Skill tool with "pr" for each body. Include ticket and merge order. Open or update PRs in order. Give `pull_request_create` the ticket's `head` and explicit `base` (default branch name or direct blocker's branch). Link each PR to its ticket thread and verify its diff contains only that ticket.
-4. Return a short table of ticket, thread link, PR, checks and merge order. Include blocked tickets, review gaps and combined results. Follow it with only the decisions the user must make.
+1. Once all runnable tickets pass, merge their heads in order in a temporary detached worktree from the fetched default. Run full project checks there. Route failures and conflicts to owning threads. Rebuild and retest before publishing. Hold blocked tickets and their dependants.
+2. Call the Skill tool with "cross-review" in report-only mode for each ticket and the combined result. Supply the brief, absolute worktree path and pinned SHAs. Require reviewers to work there, confirm a clean checkout at the expected head and inspect `git -C <path> diff --binary <base-sha> <head-sha>`. Reject approvals for empty or mismatched diffs.
+3. Send verified findings to owning threads. Restack after fixes, rebuild and repeat affected checks and reviews with prior findings and objections, up to five rounds unless overridden. Report unresolved findings or unavailable reviewers.
+4. Call the Skill tool with "pr" for each body. Include ticket and merge order. Open or update PRs in order. Give `pull_request_create` the recorded `head` and `base` branch names. Link each PR to its ticket thread and verify its base, head and ticket-only diff.
+5. Return a short table of ticket, thread link, PR, checks and merge order. Include blocked tickets, review gaps and combined results. Follow it with only the decisions the user must make.
 
 ## Restacking
 
-When a parent changes, replay each descendant's own commits in order with `git rebase --onto <new-base> <saved-old-base>` in its clean, idle worktree. Verify the diff, update SHAs and rerun checks. For published branches, pin `--force-with-lease` to the last verified remote head.
+When a parent changes, replay each descendant's own commits in order with `git rebase --onto <new-base> <saved-old-base>` in its clean, idle worktree. Verify the diff, update recorded bases and heads and rerun checks. For published branches, pin `--force-with-lease` to the last verified remote head.
 
-Only on a later explicit merge request, squash approved, green PRs in order. After each squash, fetch the new default, retarget direct dependants to it and restack from their saved bases. Recheck before continuing. After merging, settle finished threads with `t3_thread_organize` and remove only your temporary integration worktree.
+## Only on a later explicit merge request
+
+1. In order, use `pull_request_read` to verify `baseBranch` is the default and the recorded head is approved and green. Pass that SHA as `expectedHeadSha` to `pull_request_merge` with `method: "squash"`. Confirm that head merged before continuing.
+2. Fetch the new default, restack direct children onto it and replay their descendants. Verify direct children now target the default. Retarget if needed through a permitted host tool (`pull_request_update` cannot change bases). Stop if unavailable or unverified. Recheck diffs and fresh CI before the next squash.
+3. Settle finished threads with `t3_thread_organize` and remove only your temporary integration worktree.
