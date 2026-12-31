@@ -43,3 +43,7 @@ Validate skill frontmatter locally:
 npm ci
 npm run check-frontmatter
 ```
+
+## License
+
+[MIT](./LICENSE)
