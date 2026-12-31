@@ -1,0 +1,16 @@
+{
+  "name": "cstack",
+  "owner": {
+    "name": "Conor Egan"
+  },
+  "description": "Conor Egan's engineering skills for T3 Code.",
+  "plugins": [
+    {
+      "name": "cstack",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Engineering skills for T3 Code.",
+      "category": "engineering"
+    }
+  ]
+}

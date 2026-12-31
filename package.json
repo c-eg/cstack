@@ -1,0 +1,11 @@
+{
+  "name": "cstack",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
