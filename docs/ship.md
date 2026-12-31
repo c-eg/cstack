@@ -10,7 +10,7 @@ Type `/ship` in Claude Code (`/cstack:ship` with the plugin) or `$ship` in Codex
 
 | What you want | What to use |
 | --- | --- |
-| A review from multiple models | Run [cross-review](https://github.com/c-eg/cstack/blob/main/docs/engineering/cross-review.md) first |
+| A review from multiple models | Run [cross-review](https://github.com/c-eg/cstack/blob/main/docs/cross-review.md) first |
 | A PR to leave open for review | Ask to open a PR with `/pr` |
 | A squash merge as soon as the branch is ready | Run `/ship`, even if the PR is already open |
 
@@ -49,4 +49,4 @@ No. Drafts, holds like `needs-testing` and stacked branches stop the run. Reques
 
 ## Where it fits
 
-`ship` is the last step after implementation and any review you choose to run. It uses `pr` for the body. See the [engineering skills](https://github.com/c-eg/cstack/blob/main/skills/engineering/README.md) for the rest of the workflow.
+`ship` is the last step after implementation and any review you choose to run. It uses `pr` for the body. See the [engineering skills](https://github.com/c-eg/cstack/blob/main/README.md) for the rest of the workflow.
