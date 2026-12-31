@@ -1,6 +1,6 @@
 # cstack
 
-A collection of agent skills for Claude Code and Codex in T3 Code.
+A collection of reusable skills for AI agents.
 
 ## User-invoked
 
