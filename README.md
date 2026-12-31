@@ -1,6 +1,6 @@
 # cstack
 
-Engineering skills for Claude Code and Codex in T3 Code.
+A collection of agent skills for Claude Code and Codex in T3 Code.
 
 ## User-invoked
 
