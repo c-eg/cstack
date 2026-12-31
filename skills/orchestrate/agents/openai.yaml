@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Turn tickets into reviewed PRs in separate T3 Code threads"
+policy:
+  allow_implicit_invocation: false
