@@ -9,7 +9,7 @@ By default, take Opus (Claude, `claudeAgent`), Astra (GPT, `codex`) and Neon (Ge
 
 Resolve current model IDs with T3 Code's `orchestrator_capabilities`. Use its `search` for requested models missing from the shortlist. Set requested effort in `target.options`. Report unavailable reviewers or settings without substituting. On quota exhaustion, name the reviewer and continue without them. Retry only with permission. If none remain, report the review as incomplete.
 
-Pin the requested base SHA or the merge base with the target branch. Call the Skill tool with "code-review" (use the plugin prefix if names clash) or read the installed skill directly. Take only its Standards and Spec criteria. Skip its setup and delegation.
+Pin the requested base SHA or the merge base with the target branch. Call the Skill tool with "code-review". If the name is ambiguous or the tool is unavailable, read the installed two-axis skill directly. Take only its Standards and Spec criteria. Skip its setup and delegation.
 
 Each round, launch parallel `delegate_task` calls, one per reviewer (role `review`, shared checkout, explicit `target.driverKind` and `target.model`). Send the criteria, original brief or issue, base and HEAD SHAs, prior findings, fixes and objections. Include this instruction in every task.
 

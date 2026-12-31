@@ -2,8 +2,6 @@
 
 Engineering skills for Claude Code and Codex in T3 Code.
 
-To install the Claude Code plugin, run `/plugin install cstack --marketplace c-eg/cstack` in Claude Code.
-
 ## User-invoked
 
 Run these skills by name.
